@@ -7,6 +7,8 @@ OUT = HERE / "testtrainer-umwelt-nachhaltigkeit.html"
 e = html.escape
 
 # ================================================================ Inhalte
+PASSWORT = "Waldregel17"   # Passwort zum Auswerten (Groß-/Kleinschreibung egal)
+
 # Eine Aufgabe besteht aus "blocks". Bausteine:
 #  ("note", html)                         Info-Kasten (eigener Text, HTML erlaubt)
 #  ("step", nr, titel, hinweis)           Zwischenüberschrift für Schritt-für-Schritt
@@ -56,7 +58,7 @@ SECTIONS = [
  LEARN1,
 
  dict(teil=TEIL1, seite="S. 238", min=4, title="Wie wir die Umwelt belasten",
-  task="Füll die Lücken aus. Ist ein Wort richtig, wird das Feld grün. Groß- und Kleinschreibung ist egal.",
+  task="Füll die Lücken aus. Groß- und Kleinschreibung ist egal.",
   blocks=[
    ("gap", dict(text=
      "Der Mensch verbraucht immer mehr "
@@ -69,7 +71,7 @@ SECTIONS = [
   ]),
 
  dict(teil=TEIL1, seite="S. 238", min=3, title="Stimmt das?",
-  task="Entscheide. Danach siehst du, warum.",
+  task="Entscheide. Am Ende siehst du, ob es stimmt und warum.",
   blocks=[
    ("rows", None, ["Richtig", "Falsch"], [
     ("Klima ist das Wetter von heute und morgen.", 1,
@@ -379,7 +381,7 @@ def short_block(qs):
     for q, ph, sample in qs:
         out.append(f'''<div class="short"><p class="q">{e(q)}</p>
  <textarea class="sh" minlength="20" placeholder="{e(ph)}" aria-label="{e(q)}"></textarea>
- <p class="locked-s">🔒 Schreib erst selbst etwas (mindestens einen Satz). Dann kannst du mit einer Musterantwort vergleichen.</p>
+ <p class="locked-s">🔒 Die Musterantwort kommt am Ende, wenn das Passwort eingegeben ist.</p>
  <details class="peek"><summary>✅ Mit Musterantwort vergleichen</summary><div class="in"><p>{e(sample)}</p><p class="expl">Deine Antwort darf anders sein. Passt sie zur Frage und hast du einen Grund genannt?</p></div></details>
 </div>''')
     return "".join(out)
@@ -418,7 +420,7 @@ def write_card(n, w):
   <summary>💡 Hilfe: Satzanfänge</summary>
   <div class="in"><ul>{tips}</ul></div>
  </details>
- <div class="locked">🔒 <span><b>Musterlösung gesperrt.</b> Schreib erst deinen eigenen Text (mindestens {"4 bis 5" if w["minlength"] >= 200 else "3 bis 4"} Sätze). Dann erscheint hier die Musterlösung mit Checkliste.</span></div>
+ <div class="locked">🔒 <span><b>Musterlösung gesperrt.</b> Sie erscheint hier mit Checkliste, wenn am Ende das Passwort eingegeben ist.</span></div>
  <details class="solution">
   <summary>✅ Musterlösung und Checkliste aufklappen</summary>
   <div class="in">
@@ -611,47 +613,51 @@ table.plan tr.lr td:first-child{color:var(--leaf);font-weight:700}
 .opts.seg span{padding:9px 14px;font-size:.9rem;text-align:center;min-width:52px}
 input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
 
-/* Nach dem Antippen: sperren, auflösen, erklären */
-.item:has(input:checked) label{pointer-events:none;cursor:default}
-.item:has(input:checked) .opts span{opacity:.45}
-.item:has(input:checked) input.r+span{opacity:1;background:var(--ok-bg);color:var(--ok);box-shadow:inset 0 0 0 2px var(--ok)}
-.item .opts input.r:checked+span{background:var(--ok);color:#fff;box-shadow:none}
-.item .opts input:not(.r):checked+span{opacity:1;background:var(--no);color:#fff;box-shadow:none}
-.item:has(input:checked) .opts.col input.r+span::before{content:"✓";display:grid;place-items:center;font-size:.72rem;font-weight:900;color:#fff;background:var(--ok);box-shadow:none}
-.item .opts.col input.r:checked+span::before{background:#fff;color:var(--ok)}
-.item .opts.col input:not(.r):checked+span::before{content:"✗";display:grid;place-items:center;font-size:.72rem;font-weight:900;color:var(--no);background:#fff;box-shadow:none}
-.opts.seg input.r:checked+span::before{content:"✓ "}
-.opts.seg input:not(.r):checked+span::before{content:"✗ "}
-.item:has(input.r:checked){border-color:var(--ok-line);background:#f6fbf8}
-.item:has(input:not(.r):checked){border-color:var(--no-line);background:#fffaf9}
+/* Auswertung erst nach dem Passwort: sperren, auflösen, erklären */
+.opts input:checked+span{background:var(--navy);color:#fff;box-shadow:none}
+.opts.col input:checked+span::before{background:var(--accent);box-shadow:inset 0 0 0 4px #fff}
+body:has(#pin:valid) input.gap:placeholder-shown{background:var(--no-bg);border-color:var(--no)}
+body:has(#pin:valid) .item:has(input:checked) label{pointer-events:none;cursor:default}
+body:has(#pin:valid) .item:has(input:checked) .opts span{opacity:.45}
+body:has(#pin:valid) .item:has(input:checked) input.r+span{opacity:1;background:var(--ok-bg);color:var(--ok);box-shadow:inset 0 0 0 2px var(--ok)}
+body:has(#pin:valid) .item .opts input.r:checked+span{background:var(--ok);color:#fff;box-shadow:none}
+body:has(#pin:valid) .item .opts input:not(.r):checked+span{opacity:1;background:var(--no);color:#fff;box-shadow:none}
+body:has(#pin:valid) .item:has(input:checked) .opts.col input.r+span::before{content:"✓";display:grid;place-items:center;font-size:.72rem;font-weight:900;color:#fff;background:var(--ok);box-shadow:none}
+body:has(#pin:valid) .item .opts.col input.r:checked+span::before{background:#fff;color:var(--ok)}
+body:has(#pin:valid) .item .opts.col input:not(.r):checked+span::before{content:"✗";display:grid;place-items:center;font-size:.72rem;font-weight:900;color:var(--no);background:#fff;box-shadow:none}
+body:has(#pin:valid) .opts.seg input.r:checked+span::before{content:"✓ "}
+body:has(#pin:valid) .opts.seg input:not(.r):checked+span::before{content:"✗ "}
+body:has(#pin:valid) .item:has(input.r:checked){border-color:var(--ok-line);background:#f6fbf8}
+body:has(#pin:valid) .item:has(input:not(.r):checked){border-color:var(--no-line);background:#fffaf9}
 .fb{display:none;margin:10px 0 0;font-size:.93rem;color:var(--ink2);line-height:1.5}
-.item:has(input:checked) .fb{display:block}
+body:has(#pin:valid) .item:has(input:checked) .fb{display:block}
 .fb::before{font-weight:800;margin-right:4px}
-.item:has(input.r:checked) .fb::before{content:"✓ Richtig!";color:var(--ok)}
-.item:has(input:not(.r):checked) .fb::before{content:"✗ Leider falsch.";color:var(--no)}
+body:has(#pin:valid) .item:has(input.r:checked) .fb::before{content:"✓ Richtig!";color:var(--ok)}
+body:has(#pin:valid) .item:has(input:not(.r):checked) .fb::before{content:"✗ Leider falsch.";color:var(--no)}
 
 /* Lückentext */
 .gapbox{margin-top:14px;border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:linear-gradient(180deg,#fffdf8,#fff 80px)}
 .gaptext{line-height:2.4;margin:0}
 input.gap{font:inherit;font-weight:700;font-size:16px;color:var(--ink);background:var(--field);border:0;border-bottom:2.5px solid var(--line2);border-radius:8px 8px 0 0;padding:1px 6px;margin:0 2px;text-align:center;max-width:100%;transition:background .15s,border-color .15s,color .15s;vertical-align:baseline}
 input.gap:focus{outline:0;background:#fff;border-color:var(--navy);box-shadow:0 0 0 3px #f2a93b40}
-input.gap:valid{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
-input.gap:not(:placeholder-shown):not(:focus):invalid{background:var(--no-bg);border-color:var(--no);color:var(--no)}
+body:has(#pin:valid) input.gap:valid{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+body:has(#pin:valid) input.gap:not(:placeholder-shown):not(:focus):invalid{background:var(--no-bg);border-color:var(--no);color:var(--no)}
 .chain{list-style:none;margin:0;padding:0;display:grid;gap:0}
 .chain li{position:relative;background:#fff;border:1px solid var(--line2);border-radius:12px;padding:8px 14px;line-height:2.2}
 .chain li+li{margin-top:26px}
 .chain li+li::before{content:"↓";position:absolute;left:50%;top:-25px;transform:translateX(-50%);font-weight:900;color:var(--accent2);font-size:1.1rem;line-height:24px}
-.chain li:has(input.gap:valid){border-color:var(--ok-line);background:#f6fbf8}
+body:has(#pin:valid) .chain li:has(input.gap:valid){border-color:var(--ok-line);background:#f6fbf8}
 .glist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .glist li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 12px;line-height:2.2}
-.glist li:has(input.gap:valid){border-color:var(--ok-line);background:#f6fbf8}
+body:has(#pin:valid) .glist li:has(input.gap:valid){border-color:var(--ok-line);background:#f6fbf8}
 .glist input.gap{width:5ch!important}
-.gapstat{margin:12px 0 0;font-size:.85rem;font-weight:700;color:var(--muted)}
+.gapstat{display:none;margin:12px 0 0;font-size:.85rem;font-weight:700;color:var(--muted)}
 .gapbox{counter-reset:gr}
 .gapstat::after{content:counter(gr) " von " attr(data-n) " Lücken richtig"}
 .bank{display:flex;flex-wrap:wrap;gap:6px}
 .bank span{background:#fff;border:1px solid #ecc98a;border-radius:9px;padding:3px 10px;font-weight:700;font-size:.9rem}
-details.peek{border:1px solid var(--line);background:var(--field)}
+details.peek{display:none;border:1px solid var(--line);background:var(--field)}
+body:has(#pin:valid) details.peek,body:has(#pin:valid) .gapstat{display:block}
 details.peek summary{color:var(--ink2)}
 details.peek .in{padding:0 16px 12px;font-size:.95rem}
 details.peek .in p{margin:0 0 8px}
@@ -662,8 +668,8 @@ details.peek b{color:var(--ok)}
 .short{margin-top:14px;border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:#fff}
 textarea.sh{min-height:96px}
 .locked-s{display:none;margin:10px 0 0;font-size:.88rem;color:var(--muted)}
-.short:has(textarea:placeholder-shown) .locked-s,.short:has(textarea:invalid) .locked-s{display:block}
-.short:has(textarea:placeholder-shown) details,.short:has(textarea:invalid) details{display:none}
+.locked-s{display:block}
+body:has(#pin:valid) .locked-s{display:none}
 .short:has(textarea:valid:not(:placeholder-shown)){border-color:#cfe6d8}
 
 /* 17 Ziele */
@@ -679,7 +685,8 @@ input.gap:not(:placeholder-shown){counter-increment:done qd}
 .gapbox input.gap:valid{counter-increment:done qd ok qs gr}
 .qscore{margin-top:16px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:.9rem;color:var(--muted)}
 .qscore::before{content:"";flex:1;height:1px;background:var(--line)}
-.qscore::after{content:counter(qd) " von " attr(data-n) " beantwortet · " counter(qs) " richtig";font-variant-numeric:tabular-nums}
+.qscore::after{content:counter(qd) " von " attr(data-n) " beantwortet";font-variant-numeric:tabular-nums}
+body:has(#pin:valid) .qscore::after{content:counter(qd) " von " attr(data-n) " beantwortet · " counter(qs) " richtig"}
 
 /* Schreibaufgabe */
 .op{display:inline-block;background:var(--navy);color:#fff;border-radius:8px;padding:1px 8px;font-size:.85rem;font-weight:800;letter-spacing:.02em}
@@ -713,14 +720,18 @@ details.solution .in p{margin:0 0 10px}
 .check input:checked+.bx{background:var(--ok);border-color:var(--ok);color:#fff}
 .check label:has(input:checked){border-color:#1f8a5b88}
 .locked{display:none;gap:10px;align-items:flex-start;margin:14px 0 0;padding:12px 16px;border-radius:14px;background:var(--field);border:1px dashed var(--line2);color:var(--ink2);font-size:.93rem}
-.write:has(textarea:placeholder-shown) .locked,.write:has(textarea:invalid) .locked{display:flex}
-.write:has(textarea:placeholder-shown) details.solution,.write:has(textarea:invalid) details.solution{display:none}
+.locked{display:flex}
+body:has(#pin:valid) .locked{display:none}
+details.solution{display:none}
+body:has(#pin:valid) details.solution{display:block}
+body:has(#pin:valid) .question input,body:has(#pin:valid) .question textarea,body:has(#pin:valid) .write textarea{pointer-events:none}
 
 /* Ende */
 #ende{background:var(--navy);color:#dfe6ee;border-color:var(--navy)}
 #ende h2{color:#fff}#ende .kicker{color:#9fb0c2}
-.result{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:6px 0 18px}
+.result{display:none;align-items:baseline;gap:12px;flex-wrap:wrap;margin:6px 0 18px}
 .result .big{font-family:var(--display);font-weight:800;font-size:3rem;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+body:has(#pin:valid) .result{display:flex}
 .result .big::after{content:counter(ok)}
 .result .of{font-size:1.1rem;color:#fff;font-weight:700}
 .result .of::after{content:" · " counter(done) " von TOTAL bearbeitet";color:#9fb0c2;font-weight:600;font-size:.95rem}
@@ -734,8 +745,24 @@ details.solution .in p{margin:0 0 10px}
 button[type=reset]{border:0;border-radius:12px;background:transparent;color:#f3a69e;box-shadow:inset 0 0 0 1.5px #f3a69e66;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer}
 footer{text-align:center;color:var(--muted);font-size:.84rem;padding:10px 20px 96px}
 
+/* Passwort */
+.pinbox{background:#ffffff0d;border:1px solid #ffffff26;border-radius:16px;padding:16px 18px;margin:4px 0 18px}
+.pinbox label{display:block;font-weight:800;color:#fff;margin-bottom:8px}
+.pinbox p{font-size:.9rem;color:#9fb0c2;margin:8px 0 0}
+#pin{font:inherit;font-size:1.2rem;font-weight:800;letter-spacing:.08em;width:min(100%,16ch);padding:8px 10px;border:0;border-radius:12px;background:#fff;color:var(--navy);-webkit-user-select:text;user-select:text}
+#pin:focus{outline:3px solid var(--accent)}
+#pin:valid{background:var(--ok);color:#fff}
+.pinok{display:none;color:#7fd3a6;font-weight:800;margin-left:10px}
+body:has(#pin:valid) .pinok{display:inline}
+body:has(#pin:valid) .pinbox p{display:none}
+.notyet{display:block}
+body:has(#pin:valid) .notyet{display:none}
+.notyet{background:var(--accent-bg);border:1px solid #f0dcb6;color:var(--ink2);border-radius:14px;padding:10px 14px;font-size:.9rem;margin:12px 0 0}
+
 /* Zähler-Pille unten */
 .pill{pointer-events:none;position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:40;background:var(--navy);color:#fff;border-radius:99px;padding:9px 18px;font-size:.88rem;font-weight:700;box-shadow:0 10px 30px -8px #000a;white-space:nowrap;display:flex;gap:14px;font-variant-numeric:tabular-nums}
+.pill .p1{display:none}
+body:has(#pin:valid) .pill .p1{display:inline}
 .pill .p1::after{content:"✓ " counter(ok) " richtig";color:#7fd3a6}
 .pill .p2::after{content:counter(done) " von TOTAL bearbeitet"}
 
@@ -759,6 +786,7 @@ footer{text-align:center;color:var(--muted);font-size:.84rem;padding:10px 20px 9
 """
 CSS = CSS.replace("TOTAL", str(total))
 
+
 page = f"""<!DOCTYPE html>
 <html lang="de">
 <head>
@@ -775,7 +803,7 @@ page = f"""<!DOCTYPE html>
   <div>
    <div class="chips"><span class="tag hl">Politik</span><span class="tag">Jahrgang 10</span><span class="tag">Realschule Niedersachsen</span><span class="tag">Lern- und Testtrainer</span></div>
    <h1>Fit für die Arbeit <span>Umwelt und Nachhaltigkeit</span></h1>
-   <p>Klimawandel, Umweltpolitik, das Dreieck der Nachhaltigkeit und die Agenda 2030. Erst liest du in der Lernbox, dann übst du: Lücken füllen, zuordnen, kurz antworten, schreiben.</p>
+   <p>Klimawandel, Umweltpolitik, das Dreieck der Nachhaltigkeit und die Agenda 2030. Erst liest du in der Lernbox, dann bearbeitest du alles. Ganz am Ende wird mit einem Passwort ausgewertet.</p>
   </div>
   <div class="tlcard" aria-label="Zeitleiste">
    <div class="kicker">Auf einen Blick</div>
@@ -790,7 +818,7 @@ page = f"""<!DOCTYPE html>
  </div>
 </header>
 
-<nav class="jump" aria-label="Aufgaben"><div class="jump-in"><b>Springe zu</b>{"".join(nav)}<a href="#ende">📸</a></div></nav>
+<nav class="jump" aria-label="Aufgaben"><div class="jump-in"><b>Springe zu</b>{"".join(nav)}<a href="#ende">🔑</a></div></nav>
 
 <main>
 <section class="card">
@@ -798,10 +826,10 @@ page = f"""<!DOCTYPE html>
  <h2>Lesen, üben, verstehen</h2>
  <div class="tiles">
   <div class="tile"><span class="n">1</span><b>Lernbox lesen</b>Vor jedem Teil steht eine grüne 📖 Lernbox. Lies sie zuerst, dann klappen die Aufgaben.</div>
-  <div class="tile"><span class="n">2</span><b>Lücken füllen</b>Tipp ins Feld und schreib das Wort. Stimmt es, wird es grün. Falsch? Einfach nochmal versuchen.
-   <div class="demo"><span style="background:var(--ok-bg);color:var(--ok);border-bottom:2px solid var(--ok)">Atmosphäre</span><span style="background:var(--no-bg);color:var(--no);border-bottom:2px solid var(--no)">Luft</span></div></div>
-  <div class="tile"><span class="n">3</span><b>Antippen</b>Bei Auswahlfragen zählt der erste Tipp. Danach siehst du die Erklärung.</div>
-  <div class="tile"><span class="n">4</span><b>Selbst schreiben</b>Bei kurzen Antworten und den {WRITES_N} Schreibaufgaben (✍︎) gibt es die Musterlösung erst, wenn du selbst etwas geschrieben hast.</div>
+  <div class="tile"><span class="n">2</span><b>Alles bearbeiten</b>Füll die Lücken aus, tipp Antworten an und schreib deine Texte. Ändern kannst du bis zum Schluss.</div>
+  <div class="tile"><span class="n">3</span><b>Hilfe nutzen</b>Wenn du nicht weiterweißt: Schau in die 📖 Lernbox oder öffne den 🧩 Wortkasten.</div>
+  <div class="tile"><span class="n">4</span><b>Am Ende prüfen</b>Ganz unten gibst du das 🔑 Passwort ein. Dann siehst du auf einmal, was richtig und falsch ist, mit Erklärungen und Musterlösungen.
+   <div class="demo"><span style="background:var(--ok);color:#fff">✓ richtig</span><span style="background:var(--no);color:#fff">✗ falsch</span></div></div>
  </div>
  <div class="callout">
   <div class="kicker" style="margin-bottom:4px">Überblick</div>
@@ -817,13 +845,20 @@ page = f"""<!DOCTYPE html>
 
 <section class="card" id="ende">
  <div class="kicker">Ganz am Ende · Dein Ergebnis</div>
- <h2>📸 So sicherst du dein Ergebnis</h2>
+ <h2>🔑 Auswerten</h2>
+ <div class="pinbox">
+  <label for="pin">Passwort eingeben</label>
+  <input id="pin" type="password" required pattern="PIN_PATTERN" placeholder="Passwort" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Passwort zum Auswerten"><span class="pinok">✓ Ausgewertet! Scroll nach oben und schau dir alles an.</span>
+  <p>Erst eingeben, wenn du mit allem fertig bist. Danach kannst du nichts mehr ändern, und alle Lösungen werden sichtbar.</p>
+ </div>
  <div class="result"><span class="big"></span><span class="of">von {total} richtig</span></div>
+ <div class="notyet">Noch nicht ausgewertet. Du hast bisher die Teile bearbeitet, die in der Leiste unten gezählt werden.</div>
+ <h2 style="margin-top:22px">📸 Ergebnis sichern</h2>
  <div class="onlyend"><b>Die Seite speichert nichts.</b> Mach die Screenshots, bevor du sie schließt.</div>
  <ol class="steps">
   <li><span class="sn">1</span><span>Mach einen <b>Screenshot</b> von diesem Ergebnis: obere Taste und Lauter-Taste gleichzeitig drücken. Bei iPads mit Home-Taste: obere Taste und Home-Taste.</span></li>
   <li><span class="sn">2</span><span>Scrolle zu den <b>{WRITES_N} Schreibaufgaben</b> (✍︎ in der Leiste oben) und mach von jedem Text einen Screenshot. Achte darauf, dass er ganz zu sehen ist.</span></li>
-  <li><span class="sn">3</span><span>Wo noch etwas <b>rot</b> oder leer ist: Schau in die 📖 Lernbox, versuch es nochmal oder lies die Lösung.</span></li>
+  <li><span class="sn">3</span><span>Scroll durch die Aufgaben. Wo etwas <b>rot</b> ist, lies die Erklärung und die Lösung und schau nochmal in die 📖 Lernbox.</span></li>
   <li><span class="sn">4</span><span>Öffne die <b>Fotos-App</b> und prüfe, ob alles gut lesbar ist. Dann kannst du die Seite schließen.</span></li>
  </ol>
  <div class="again">
@@ -839,6 +874,7 @@ page = f"""<!DOCTYPE html>
 </body>
 </html>
 """
+page = page.replace("PIN_PATTERN", e("\\s*" + alt_pattern(PASSWORT) + "\\s*"))
 OUT.write_text(page, encoding="utf-8")
 (HERE / "index.html").write_text(page, encoding="utf-8")  # für GitHub Pages
 print(f"{OUT.name}: {total} prüfbare Aufgaben ({total_gaps} Lücken), {shorts} kurze Antworten, {WRITES_N} Texte, {len(page)//1024} KB")
