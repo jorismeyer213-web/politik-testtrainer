@@ -785,7 +785,7 @@ body:has(#pin:valid) .question input,body:has(#pin:valid) .question textarea,bod
 body:has(#pin:valid) .result{display:flex}
 .result .big::after{content:counter(ok)}
 .result .of{font-size:1.1rem;color:#fff;font-weight:700}
-.result .of::after{content:" · " counter(done) " von TOTAL bearbeitet";color:#9fb0c2;font-weight:600;font-size:.95rem}
+.result .of::after{content:" · " counter(done) " bearbeitet";color:#9fb0c2;font-weight:600;font-size:.95rem}
 .onlyend{background:var(--accent);color:var(--navy);border-radius:14px;padding:12px 16px;margin:6px 0 14px;font-size:.98rem}
 .steps{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .steps li{display:flex;gap:12px;align-items:flex-start;background:#ffffff0d;border:1px solid #ffffff1a;border-radius:12px;padding:11px 14px}
@@ -815,7 +815,7 @@ body:has(#pin:valid) .notyet{display:none}
 .pill .p1{display:none}
 body:has(#pin:valid) .pill .p1{display:inline}
 .pill .p1::after{content:"✓ " counter(ok) " richtig";color:#7fd3a6}
-.pill .p2::after{content:counter(done) " von TOTAL bearbeitet"}
+.pill .p2::after{content:counter(done) " bearbeitet"}
 
 @media(pointer:coarse){.opts.seg span{padding:11px 15px}.opts.col span{padding-top:14px;padding-bottom:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
@@ -864,7 +864,7 @@ page = f"""<!DOCTYPE html>
     <li><b>1992</b>Agenda 21: global denken, lokal handeln</li>
     <li><b>2015</b>Agenda 2030 mit 17 Zielen</li>
    </ol>
-   <div class="stamp">{total} Aufgaben<small>+ {shorts} kurze Antworten + {WRITES_N} Texte</small></div>
+   <div class="stamp">Schritt für Schritt<small>mit Lernboxen und Hilfen</small></div>
   </div>
  </div>
 </header>
@@ -887,7 +887,6 @@ page = f"""<!DOCTYPE html>
   <table class="plan">
    {"".join(plan_rows)}
    <tr><td><span class="pn">📸</span>Ergebnis ansehen, Screenshots</td><td></td></tr>
-   <tr class="sum"><td>Zusammen</td><td>{total_gaps} Lücken, {total - total_gaps} Fragen, {shorts} kurze Antworten, {WRITES_N} Texte</td></tr>
   </table>
  </div>
  <div class="warnsave"><b>Wichtig:</b> Diese Seite speichert nicht. Wenn du sie schließt, sind deine Antworten weg. Mach am Ende Screenshots von deinem Ergebnis und deinen Texten. Die Anleitung steht ganz unten.</div>
