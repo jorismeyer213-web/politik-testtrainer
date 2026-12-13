@@ -293,6 +293,47 @@ SECTIONS = [
           "Du nennst ein Gegenargument und schreibst am Ende ein Fazit."]),
 ]
 
+# Infotexte ("Gut zu wissen") und Buchhinweise je Aufgabe, nach Titel
+EXTRA = {
+ "Das musst du wissen: Umwelt und Klima": ("S. 238/239 „Wir (ver-)brauchen die Umwelt“: T1 bis T4, Randspalte, M3 und M4", None),
+ "Das musst du wissen: Nachhaltigkeit": ("S. 240/241 „Nachhaltig handeln“: T1 bis T4, Randspalte, M1, M2 und „Schon gewusst?“", None),
+ "Wie wir die Umwelt belasten": ("S. 238, T1 „Umweltschutz ist Lebensraum“, T2 „Grenzen des Wachstums“ und Randspalte „Atmosphäre“",
+   "Der Club of Rome ist eine Gruppe von Wissenschaftlern. Ihr Bericht von 1972 zeigte zum ersten Mal deutlich: Die Erde kann nicht immer mehr Menschen mit immer mehr Rohstoffen, Wasser und Nahrung versorgen."),
+ "Stimmt das?": ("S. 238, Randspalte „Atmosphäre“ und „Klima“, T2 und T3",
+   "Wetter ist das, was heute draußen passiert: Regen, Sonne, Wind. Klima ist der Durchschnitt über viele Jahre. Ein kalter Wintertag heißt also nicht, dass es keinen Klimawandel gibt."),
+ "Eine Karikatur knacken": ("S. 238, M1 „So leben wir alle Tage …“",
+   "Eine Karikatur ist eine Zeichnung, die etwas übertreibt, um Kritik zu üben. Achte immer auf Titel, Jahr, Zeichner und Beschriftungen im Bild, hier das Wort „Energievorrat“."),
+ "Ursache und Folge: der Klimawandel": ("S. 238, T1 und T3, dazu der Erklärfilm „Treibhauseffekt“ (M2, Zeitreise-Code)",
+   "Die Gase in der Atmosphäre wirken wie das Glas eines Gewächshauses: Sonnenlicht kommt rein, die Wärme kommt schlechter wieder raus. Je mehr CO₂ in der Luft ist, desto wärmer wird es."),
+ "Wie macht man Umweltpolitik?": ("S. 238, T4 „Umweltpolitik“; S. 239, M3 und M4",
+   "Das Rad M3 zeigt sechs Bereiche (Energie, Industrie, Bau, Landwirtschaft, Verkehr, Tourismus) und fünf Ebenen (lokal, regional, national, europäisch, international). Umweltschutz muss überall ansetzen."),
+ "Verbieten oder fördern?": ("S. 239, M4 „Verbieten oder fördern?“ (die Sprechblasen)",
+   "Verbote und Steuern wirken oft schnell, sind aber unbeliebt. Förderungen und Informationen sind freiwillig, wirken aber langsamer. Genau diese Abwägung ist der Kern der Aufgabe."),
+ "Die Geschichte vom Wald": ("S. 240, T1 „Was bedeutet Nachhaltigkeit?“",
+   "Die Idee dahinter ist ganz einfach: Man nimmt nur so viel Holz aus dem Wald, wie wieder nachwächst. Dann reicht der Wald für immer. Genau so soll man heute mit allen Rohstoffen umgehen."),
+ "Das Dreieck der Nachhaltigkeit": ("S. 240, M1 „Das Dreieck der Nachhaltigkeit“ und Randspalte",
+   "Merkhilfe: Ökologie = Natur, Ökonomie = Wirtschaft und Geld, Soziales = Menschen. Die beiden „Öko“-Wörter kommen vom griechischen „oikos“, das heißt Haus. Die Erde ist sozusagen unser Haus."),
+ "Fallbeispiel: Wiese oder Gewerbegebiet?": ("S. 240, M1, und T3 (Städte und Gemeinden machen eigene Konzepte)",
+   "Über so etwas entscheidet in echt der Stadtrat oder Gemeinderat. Nach der Agenda 21 sollen Städte und Gemeinden nachhaltige Konzepte für Verkehr, Firmen und Haushalte entwickeln."),
+ "Was kam wann?": ("S. 238, T2 und M1; S. 240, T1, T3 und T4",
+   "Merktrick: Die Agenda 21 von 1992 ist das Programm für das 21. Jahrhundert. Die Agenda 2030 von 2015 heißt so, weil ihre Ziele bis zum Jahr 2030 erreicht werden sollen."),
+ "Agenda 21, Agenda 2030 und die 17 Ziele": ("S. 240, T3 und T4; S. 241, M2 und „Schon gewusst?“",
+   "Niedersachsen unterstützt BNE-Schulen. Dort sollen Schülerinnen und Schüler Zusammenhänge in Natur und Gesellschaft erkennen, selbst Verantwortung übernehmen und lernen, später Zukunftsaufgaben zu lösen."),
+ "Global denken, lokal handeln": ("S. 240, T3 „Die Agenda 21“ und T4 „Die Agenda 2030“",
+   "Global heißt weltweit, lokal heißt vor Ort. Ein Problem wie der Klimawandel betrifft alle Länder, aber jeder Schritt passiert irgendwo ganz konkret: in deiner Stadt, deiner Schule, deinem Zuhause."),
+ "Alles hängt zusammen": ("S. 240, M1; S. 241, M2 und Aufgabe 4",
+   "Beispiel für vernetztes Denken: Ein Kohlekraftwerk zu schließen schützt das Klima (Ökologie), kostet aber Arbeitsplätze (Wirtschaft und Soziales). Deshalb braucht es gleichzeitig neue Jobs, etwa bei Wind- und Solarenergie."),
+}
+
+def extras(title):
+    buch, info = EXTRA.get(title, (None, None))
+    out = ""
+    if info:
+        out += f'<div class="infobox"><span class="ib">💡 Gut zu wissen</span>{e(info)}</div>'
+    if buch:
+        out += f'<p class="bookref"><span>📕 Im Buch nachlesen</span>{e(buch)}</p>'
+    return out
+
 SDG = [(1, "Keine Armut", "#E5243B"), (2, "Kein Hunger", "#DDA63A"), (3, "Gesundheit und Wohlergehen", "#4C9F38"),
        (4, "Hochwertige Bildung", "#C5192D"), (5, "Geschlechter-Gleichheit", "#FF3A21"), (6, "Sauberes Wasser", "#26BDE2"),
        (7, "Bezahlbare, saubere Energie", "#FCC30B"), (8, "Gute Arbeit und Wirtschaftswachstum", "#A21942"),
@@ -398,6 +439,7 @@ def learn_card(s):
  <div class="kicker"><span class="secnum lb">📖 Lernbox</span>{e(s["teil"])} <span class="src">· {e(s["seite"])}</span></div>
  <h2>{e(s["title"])}</h2>
  <p class="task">Lies das zuerst in Ruhe. Die Aufgaben danach bauen darauf auf. Du kannst jederzeit hierher zurückspringen.</p>
+ {extras(s["title"])}
  <ol class="lpoints">{pts}</ol>
  <div class="kicker" style="margin-top:18px">Fachbegriffe</div>
  <div class="words">{words}</div>
@@ -415,6 +457,7 @@ def write_card(n, w):
  <h2>{e(w["title"])}</h2>
  <p class="task"><span class="op">{e(w["op"])}</span> &nbsp;{e(w["task"])}</p>
  <div class="opinfo">{w["opinfo"]}</div>
+ {extras(w["title"])}
  <textarea class="long" aria-label="Dein Text zu Aufgabe {n}" minlength="{w["minlength"]}" placeholder="{e(w["placeholder"])}"></textarea>
  <details class="tip">
   <summary>💡 Hilfe: Satzanfänge</summary>
@@ -485,6 +528,7 @@ for s in SECTIONS:
  <div class="kicker"><span class="secnum">{num:02d}</span>{e(s["teil"])} <span class="src">· {e(s["seite"])}</span></div>
  <h2>{e(s["title"])}</h2>
  <p class="task">{e(s["task"])}</p>
+ {extras(s["title"])}
  {"".join(items)}
  {score}
 </section>''')
@@ -588,6 +632,13 @@ table.plan tr.lr td:first-child{color:var(--leaf);font-weight:700}
 .word b{display:block;color:var(--leaf);font-family:var(--display);font-size:1rem}
 .merke{margin-top:16px;display:flex;gap:12px;align-items:center;background:var(--navy);color:#fff;border-radius:14px;padding:12px 16px;font-weight:700}
 .merke span{flex:none;background:var(--accent);color:var(--navy);border-radius:8px;padding:2px 9px;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em}
+
+/* Infotext und Buchhinweis */
+.infobox{margin:14px 0 0;background:#eef4fb;border:1px solid #cfdcec;border-left:4px solid #2f68d8;border-radius:12px;padding:10px 14px;font-size:.93rem;color:var(--ink2);line-height:1.55}
+.infobox .ib{display:block;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#2f68d8;margin-bottom:2px}
+.bookref{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin:10px 0 0;font-size:.88rem;color:var(--muted)}
+.bookref span{flex:none;font-weight:800;color:var(--ink2);background:var(--field);border:1px solid var(--line2);border-radius:8px;padding:1px 8px;font-size:.8rem}
+.learn .bookref{margin-top:4px}
 
 /* Info-Kasten, Schritte */
 .note{background:var(--accent-bg);border:1px solid #f0dcb6;border-radius:14px;padding:12px 16px;margin:14px 0 0;color:var(--ink2);font-size:.95rem}
@@ -825,7 +876,7 @@ page = f"""<!DOCTYPE html>
  <div class="kicker">So funktioniert's</div>
  <h2>Lesen, üben, verstehen</h2>
  <div class="tiles">
-  <div class="tile"><span class="n">1</span><b>Lernbox lesen</b>Vor jedem Teil steht eine grüne 📖 Lernbox. Lies sie zuerst, dann klappen die Aufgaben.</div>
+  <div class="tile"><span class="n">1</span><b>Lesen und lernen</b>Vor jedem Teil steht eine grüne 📖 Lernbox. In den Aufgaben gibt es 💡 Infotexte, und bei 📕 steht, wo du im Buch nachlesen kannst.</div>
   <div class="tile"><span class="n">2</span><b>Alles bearbeiten</b>Füll die Lücken aus, tipp Antworten an und schreib deine Texte. Ändern kannst du bis zum Schluss.</div>
   <div class="tile"><span class="n">3</span><b>Hilfe nutzen</b>Wenn du nicht weiterweißt: Schau in die 📖 Lernbox oder öffne den 🧩 Wortkasten.</div>
   <div class="tile"><span class="n">4</span><b>Am Ende prüfen</b>Ganz unten gibst du das 🔑 Passwort ein. Dann siehst du auf einmal, was richtig und falsch ist, mit Erklärungen und Musterlösungen.
