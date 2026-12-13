@@ -394,7 +394,7 @@ def learn_card(s):
     return f'''
 <section class="card learn" id="{s["id"]}">
  <div class="kicker"><span class="secnum lb">📖 Lernbox</span>{e(s["teil"])} <span class="src">· {e(s["seite"])}</span></div>
- <h2>{e(s["title"])} <span class="min">ca. {s["min"]} Min.</span></h2>
+ <h2>{e(s["title"])}</h2>
  <p class="task">Lies das zuerst in Ruhe. Die Aufgaben danach bauen darauf auf. Du kannst jederzeit hierher zurückspringen.</p>
  <ol class="lpoints">{pts}</ol>
  <div class="kicker" style="margin-top:18px">Fachbegriffe</div>
@@ -410,7 +410,7 @@ def write_card(n, w):
     return f"""
 <section class="card write" id="a{n}">
  <div class="kicker"><span class="secnum">✍︎ {n:02d}</span>Schreibaufgabe · {e(w["teil"])} <span class="src">· {e(w["seite"])}</span></div>
- <h2>{e(w["title"])} <span class="min">ca. {w["min"]} Min.</span></h2>
+ <h2>{e(w["title"])}</h2>
  <p class="task"><span class="op">{e(w["op"])}</span> &nbsp;{e(w["task"])}</p>
  <div class="opinfo">{w["opinfo"]}</div>
  <textarea class="long" aria-label="Dein Text zu Aufgabe {n}" minlength="{w["minlength"]}" placeholder="{e(w["placeholder"])}"></textarea>
@@ -441,13 +441,13 @@ for s in SECTIONS:
     if kind == "learn":
         cards.append(learn_card(s))
         nav.append(f'<a href="#{s["id"]}" class="l">📖</a>')
-        plan_rows.append(f'<tr class="lr"><td><span class="pn">📖</span>Lernbox: {e(s["title"].split(": ")[1])}</td><td>lesen</td><td>{s["min"]} Min.</td></tr>')
+        plan_rows.append(f'<tr class="lr"><td><span class="pn">📖</span>Lernbox: {e(s["title"].split(": ")[1])}</td><td>lesen</td></tr>')
         continue
     num += 1
     if kind == "write":
         cards.append(write_card(num, s))
         nav.append(f'<a href="#a{num}" class="w">✍︎{num:02d}</a>')
-        plan_rows.append(f'<tr class="wr"><td><span class="pn">{num:02d}</span>✍︎ {e(s["title"])}</td><td>1 Text</td><td>{s["min"]} Min.</td></tr>')
+        plan_rows.append(f'<tr class="wr"><td><span class="pn">{num:02d}</span>✍︎ {e(s["title"])}</td><td>1 Text</td></tr>')
         continue
     items, k, gaps, nshort = [], 0, [0], 0
     for b in s["blocks"]:
@@ -481,13 +481,13 @@ for s in SECTIONS:
     cards.append(f'''
 <section class="card question" id="a{num}">
  <div class="kicker"><span class="secnum">{num:02d}</span>{e(s["teil"])} <span class="src">· {e(s["seite"])}</span></div>
- <h2>{e(s["title"])} <span class="min">ca. {s["min"]} Min.</span></h2>
+ <h2>{e(s["title"])}</h2>
  <p class="task">{e(s["task"])}</p>
  {"".join(items)}
  {score}
 </section>''')
     nav.append(f'<a href="#a{num}">{num:02d}</a>')
-    plan_rows.append(f'<tr><td><span class="pn">{num:02d}</span>{e(s["title"])}</td><td>{", ".join(what)}</td><td>{s["min"]} Min.</td></tr>')
+    plan_rows.append(f'<tr><td><span class="pn">{num:02d}</span>{e(s["title"])}</td><td>{", ".join(what)}</td></tr>')
 
 WRITES_N = sum(1 for s in SECTIONS if s.get("kind") == "write")
 all_minutes = sum(s["min"] for s in SECTIONS)
@@ -566,7 +566,7 @@ h2{font-size:clamp(1.45rem,3vw,1.9rem);line-height:1.15;margin:0 0 10px;font-wei
 table.plan{width:100%;border-collapse:collapse;font-size:.93rem;margin-top:4px}
 table.plan td{padding:7px 6px;border-bottom:1px solid #f0dcb6}
 table.plan td:nth-child(2){color:var(--muted);white-space:nowrap;text-align:right}
-table.plan td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+
 table.plan tr.sum td{border-bottom:0;font-weight:800;color:var(--ink)}
 table.plan tr.wr td:first-child{font-weight:700}
 table.plan tr.lr td:first-child{color:var(--leaf);font-weight:700}
@@ -785,7 +785,7 @@ page = f"""<!DOCTYPE html>
     <li><b>1992</b>Agenda 21: global denken, lokal handeln</li>
     <li><b>2015</b>Agenda 2030 mit 17 Zielen</li>
    </ol>
-   <div class="stamp">ca. {TOTAL_MIN} Minuten<small>{total} Aufgaben zum Prüfen + {WRITES_N} Texte</small></div>
+   <div class="stamp">{total} Aufgaben<small>+ {shorts} kurze Antworten + {WRITES_N} Texte</small></div>
   </div>
  </div>
 </header>
@@ -804,11 +804,11 @@ page = f"""<!DOCTYPE html>
   <div class="tile"><span class="n">4</span><b>Selbst schreiben</b>Bei kurzen Antworten und den {WRITES_N} Schreibaufgaben (✍︎) gibt es die Musterlösung erst, wenn du selbst etwas geschrieben hast.</div>
  </div>
  <div class="callout">
-  <div class="kicker" style="margin-bottom:4px">Zeitplan</div>
+  <div class="kicker" style="margin-bottom:4px">Überblick</div>
   <table class="plan">
    {"".join(plan_rows)}
-   <tr><td><span class="pn">📸</span>Ergebnis ansehen, Screenshots</td><td></td><td>{END_MIN} Min.</td></tr>
-   <tr class="sum"><td>Zusammen</td><td>{total_gaps} Lücken, {total - total_gaps} Fragen, {shorts} kurze Antworten, {WRITES_N} Texte</td><td>ca. {TOTAL_MIN} Min.</td></tr>
+   <tr><td><span class="pn">📸</span>Ergebnis ansehen, Screenshots</td><td></td></tr>
+   <tr class="sum"><td>Zusammen</td><td>{total_gaps} Lücken, {total - total_gaps} Fragen, {shorts} kurze Antworten, {WRITES_N} Texte</td></tr>
   </table>
  </div>
  <div class="warnsave"><b>Wichtig:</b> Diese Seite speichert nicht. Wenn du sie schließt, sind deine Antworten weg. Mach am Ende Screenshots von deinem Ergebnis und deinen Texten. Die Anleitung steht ganz unten.</div>
@@ -841,4 +841,4 @@ page = f"""<!DOCTYPE html>
 """
 OUT.write_text(page, encoding="utf-8")
 (HERE / "index.html").write_text(page, encoding="utf-8")  # für GitHub Pages
-print(f"{OUT.name}: {total} prüfbare Aufgaben ({total_gaps} Lücken), {shorts} kurze Antworten, {WRITES_N} Texte, ca. {TOTAL_MIN} Min., {len(page)//1024} KB")
+print(f"{OUT.name}: {total} prüfbare Aufgaben ({total_gaps} Lücken), {shorts} kurze Antworten, {WRITES_N} Texte, {len(page)//1024} KB")
