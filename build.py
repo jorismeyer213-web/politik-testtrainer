@@ -22,7 +22,7 @@ TEIL2 = "Teil 2 · Nachhaltig handeln"
 LEARN1 = dict(kind="learn", id="l1", teil=TEIL1, seite="S. 238/239", min=3,
  title="Das musst du wissen: Umwelt und Klima",
  points=[
-  "Seit der <b>Industriellen Revolution</b> im 18. Jahrhundert belastet der Mensch die Natur stark. Gewässer, Böden und Wälder werden verschmutzt. Autos, Kraftwerke und Heizungen bringen <b>Schadstoffe</b> in die Luft.",
+  "Der Mensch belastet die Natur stark und verbraucht immer mehr <b>Ressourcen</b>. Gewässer, Böden und Wälder werden verschmutzt. Autos, Kraftwerke und Heizungen bringen <b>Schadstoffe</b> in die Luft.",
   "Die Schadstoffe bleiben nicht da, wo sie entstehen. Sie sammeln sich in der <b>Atmosphäre</b>, der Lufthülle der Erde. Besonders wichtig ist <b>Kohlendioxid (CO₂)</b>: Es ist nur 0,04 Prozent der Luft, beschleunigt aber den <b>Klimawandel</b>.",
   "Bis in die 1970er-Jahre gab es kaum Umweltschutz. <b>1972</b> erschien der Bericht des <b>Club of Rome</b>: „Die Grenzen des Wachstums“. Die Erde kann nicht immer mehr Menschen mit Rohstoffen, Wasser und Nahrung versorgen. Langsam begann ein Umdenken.",
   "Der Klimawandel ist eine der größten Herausforderungen. Der <b>Meeresspiegel</b> steigt, auf der Südhalbkugel wird Wasser knapper. Forscher rechnen bis 2100 mit etwa 3 bis über 6 Grad mehr. Einig sind sich alle: Die Erwärmung muss <b>begrenzt</b> werden.",
@@ -57,13 +57,13 @@ SECTIONS = [
   task="Füll die Lücken aus. Ist ein Wort richtig, wird das Feld grün. Groß- und Kleinschreibung ist egal.",
   blocks=[
    ("gap", dict(text=
-     "Seit der {Industriellen Revolution} im {18.|18|achtzehnten} Jahrhundert verbraucht der Mensch immer mehr "
+     "Der Mensch verbraucht immer mehr "
      "{Rohstoffe|Ressourcen}. Autos, {Kraftwerke} und Heizungen belasten die Luft mit {Schadstoffen|Schadstoffe|Abgasen}. "
      "Diese sammeln sich in der {Atmosphäre|Atmosphaere}, der Lufthülle der Erde. Besonders wichtig ist das Gas "
      "{CO₂|CO2|Kohlendioxid|Kohlenstoffdioxid}. Es macht nur {0,04|0.04} Prozent der Luft aus, beschleunigt aber den "
      "{Klimawandel}. Bis in die {1970er|70er}-Jahre gab es kaum Umweltschutz. Im Jahr {1972} veröffentlichte der "
      "{Club of Rome} den Bericht „Die {Grenzen} des Wachstums“.",
-     explain="Merke dir vor allem die Kette: Industrielle Revolution → Schadstoffe → Atmosphäre → Klimawandel.")),
+     explain="Merke dir vor allem die Kette: Schadstoffe → Atmosphäre → Klimawandel.")),
   ]),
 
  dict(teil=TEIL1, seite="S. 238", min=3, title="Stimmt das?",
@@ -224,9 +224,9 @@ SECTIONS = [
      "{4} Die Agenda 21 wird beschlossen.",
      "{2} Der Club of Rome veröffentlicht „Die Grenzen des Wachstums“.",
      "{5} Die UN beschließen die Agenda 2030 mit 17 Zielen.",
-     "{1} Die Industrielle Revolution beginnt. Die Natur wird immer stärker belastet.",
+     "{1} In der Forstwirtschaft gilt: Für jeden gefällten Baum wird ein neuer gepflanzt.",
      "{3} Jupp Wolter zeichnet die Karikatur „So leben wir alle Tage …“.",
-   ], explain="Industrielle Revolution (18. Jahrhundert) → Club of Rome (1972) → Karikatur (1978) → Agenda 21 (1992) → Agenda 2030 (2015)")),
+   ], explain="Forstwirtschaft (18. Jahrhundert) → Club of Rome (1972) → Karikatur (1978) → Agenda 21 (1992) → Agenda 2030 (2015)")),
   ]),
 
  dict(teil=TEIL2, seite="T3, T4 + M2, S. 240/241", min=5, title="Agenda 21, Agenda 2030 und die 17 Ziele",
@@ -776,7 +776,7 @@ page = f"""<!DOCTYPE html>
   <div class="tlcard" aria-label="Zeitleiste">
    <div class="kicker">Auf einen Blick</div>
    <ol class="tl">
-    <li><b>18. Jahrhundert</b>Industrielle Revolution · Idee der Nachhaltigkeit im Wald</li>
+    <li><b>18. Jahrhundert</b>Idee der Nachhaltigkeit im Wald</li>
     <li><b>1972</b>Club of Rome: „Die Grenzen des Wachstums“</li>
     <li><b>1992</b>Agenda 21: global denken, lokal handeln</li>
     <li><b>2015</b>Agenda 2030 mit 17 Zielen</li>
