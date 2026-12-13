@@ -8,6 +8,7 @@ e = html.escape
 
 # ================================================================ Inhalte
 PASSWORT = "Waldregel17"   # Passwort zum Auswerten (Groß-/Kleinschreibung egal)
+LEHRER = "Tafelbild241"    # Passwort für die Lösungsansicht: alles gelöst und ausgefüllt
 
 # Eine Aufgabe besteht aus "blocks". Bausteine:
 #  ("note", html)                         Info-Kasten (eigener Text, HTML erlaubt)
@@ -365,7 +366,8 @@ def gap_input(alts, label):
     pat = "\\s*(?:" + "|".join(alt_pattern(a) for a in alts) + ")\\s*"
     w = max(len(alts[0]) + 3, 5)
     return (f'<input class="gap" type="text" required pattern="{e(pat)}" placeholder=" " style="width:{w}ch" '
-            f'aria-label="{e(label)}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">')
+            f'aria-label="{e(label)}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">'
+            f'<span class="ans">{e(alts[0])}</span>')
 
 def render_gaps(text, counter):
     parts, pos = [], 0
@@ -423,6 +425,7 @@ def short_block(qs):
         out.append(f'''<div class="short"><p class="q">{e(q)}</p>
  <textarea class="sh" minlength="20" placeholder="{e(ph)}" aria-label="{e(q)}"></textarea>
  <p class="locked-s">🔒 Die Musterantwort kommt am Ende, wenn das Passwort eingegeben ist.</p>
+ <div class="teach">{e(sample)}</div>
  <details class="peek"><summary>✅ Mit Musterantwort vergleichen</summary><div class="in"><p>{e(sample)}</p><p class="expl">Deine Antwort darf anders sein. Passt sie zur Frage und hast du einen Grund genannt?</p></div></details>
 </div>''')
     return "".join(out)
@@ -458,6 +461,7 @@ def write_card(n, w):
  <p class="task"><span class="op">{e(w["op"])}</span> &nbsp;{e(w["task"])}</p>
  <div class="opinfo">{w["opinfo"]}</div>
  {extras(w["title"])}
+ <div class="teach">{sol}</div>
  <textarea class="long" aria-label="Dein Text zu Aufgabe {n}" minlength="{w["minlength"]}" placeholder="{e(w["placeholder"])}"></textarea>
  <details class="tip">
   <summary>💡 Hilfe: Satzanfänge</summary>
@@ -810,6 +814,40 @@ body:has(#pin:valid) .pinbox p{display:none}
 body:has(#pin:valid) .notyet{display:none}
 .notyet{background:var(--accent-bg);border:1px solid #f0dcb6;color:var(--ink2);border-radius:14px;padding:10px 14px;font-size:.9rem;margin:12px 0 0}
 
+/* Lösungsansicht für Lehrkräfte */
+.ans,.teach{display:none}
+details.teacher{margin-top:22px;border:1px solid #ffffff26;background:#ffffff08}
+details.teacher summary{color:#c4cfdc}
+details.teacher .in{padding:0 16px 14px}
+details.teacher label{display:block;font-weight:800;color:#fff;margin-bottom:8px}
+details.teacher p{font-size:.88rem;color:#9fb0c2;margin:8px 0 0}
+#lehrer{font:inherit;font-size:1.1rem;font-weight:800;width:min(100%,16ch);padding:8px 10px;border:0;border-radius:12px;background:#fff;color:var(--navy);-webkit-user-select:text;user-select:text}
+#lehrer:focus{outline:3px solid var(--accent)}
+#lehrer:valid{background:#2f68d8;color:#fff}
+.lehrok{display:none;color:#9cc0ff;font-weight:800;margin-left:10px}
+body:has(#lehrer:valid) .lehrok{display:inline}
+body:has(#lehrer:valid) input.gap,body:has(#lehrer:valid) textarea{display:none!important}
+body:has(#lehrer:valid) .ans{display:inline-block;font-weight:800;color:var(--ok);background:var(--ok-bg);border-bottom:2.5px solid var(--ok);border-radius:8px 8px 0 0;padding:1px 8px;margin:0 2px;line-height:1.5}
+body:has(#lehrer:valid) .teach{display:block;background:var(--ok-bg);border:1px solid var(--ok-line);border-left:4px solid var(--ok);border-radius:12px;padding:12px 16px;color:var(--ink)}
+body:has(#lehrer:valid) .teach p{margin:0 0 10px}body:has(#lehrer:valid) .teach p:last-child{margin:0}
+body:has(#lehrer:valid) .teach::before{content:"Musterlösung";display:block;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ok);margin-bottom:4px}
+body:has(#lehrer:valid) .question label{pointer-events:none}
+body:has(#lehrer:valid) .opts span{opacity:.4!important;background:var(--field)!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1.5px var(--line2)!important}
+body:has(#lehrer:valid) .opts input.r+span{opacity:1!important;background:var(--ok)!important;color:#fff!important;box-shadow:none!important}
+body:has(#lehrer:valid) .opts.seg input+span::before{content:""!important}
+body:has(#lehrer:valid) .opts.seg input.r+span::before{content:"✓ "!important}
+body:has(#lehrer:valid) .opts.col input+span::before{content:""!important;background:#fff!important;box-shadow:inset 0 0 0 2px var(--line2)!important}
+body:has(#lehrer:valid) .opts.col input.r+span::before{content:"✓"!important;display:grid;place-items:center;font-size:.72rem;font-weight:900;color:var(--ok)!important;background:#fff!important;box-shadow:none!important}
+body:has(#lehrer:valid) .item{border-color:var(--ok-line)!important;background:#f6fbf8!important}
+body:has(#lehrer:valid) .fb{display:block!important}
+body:has(#lehrer:valid) .fb::before{content:"Lösung:"!important;color:var(--ok)!important}
+body:has(#lehrer:valid) details.peek{display:block}
+body:has(#lehrer:valid) .short details.peek,body:has(#lehrer:valid) .gapstat,body:has(#lehrer:valid) .qscore,body:has(#lehrer:valid) .locked,body:has(#lehrer:valid) .locked-s,body:has(#lehrer:valid) .result,body:has(#lehrer:valid) .notyet,body:has(#lehrer:valid) details.tip{display:none!important}
+body:has(#lehrer:valid) .write details.solution{display:block}
+body:has(#lehrer:valid) .pill .p1{display:none!important}
+body:has(#lehrer:valid) .pill .p2::after{content:"👩‍🏫 Lösungsansicht"}
+body:has(#lehrer:valid) .chain li,body:has(#lehrer:valid) .glist li{border-color:var(--ok-line);background:#f6fbf8}
+
 /* Zähler-Pille unten */
 .pill{pointer-events:none;position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:40;background:var(--navy);color:#fff;border-radius:99px;padding:9px 18px;font-size:.88rem;font-weight:700;box-shadow:0 10px 30px -8px #000a;white-space:nowrap;display:flex;gap:14px;font-variant-numeric:tabular-nums}
 .pill .p1{display:none}
@@ -911,6 +949,14 @@ page = f"""<!DOCTYPE html>
   <li><span class="sn">3</span><span>Scroll durch die Aufgaben. Wo etwas <b>rot</b> ist, lies die Erklärung und die Lösung und schau nochmal in die 📖 Lernbox.</span></li>
   <li><span class="sn">4</span><span>Öffne die <b>Fotos-App</b> und prüfe, ob alles gut lesbar ist. Dann kannst du die Seite schließen.</span></li>
  </ol>
+ <details class="teacher">
+  <summary>👩‍🏫 Für Lehrkräfte: Lösungsansicht</summary>
+  <div class="in">
+   <label for="lehrer">Lehrer-Passwort</label>
+   <input id="lehrer" type="password" required pattern="LEHRER_PATTERN" placeholder="Passwort" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Lehrer-Passwort für die Lösungsansicht"><span class="lehrok">✓ Lösungsansicht an. Alle Aufgaben sind gelöst und ausgefüllt.</span>
+   <p>Zeigt alle Aufgaben gelöst an, mit Musterantworten und Musterlösungen. Zum Ausschalten das Passwort wieder löschen.</p>
+  </div>
+ </details>
  <div class="again">
   <p>Nochmal üben? Der Knopf löscht alle Antworten <b>und deine Texte</b>. Mach vorher die Screenshots!</p>
   <button type="reset">↺ Alles löschen und neu anfangen</button>
@@ -925,6 +971,7 @@ page = f"""<!DOCTYPE html>
 </html>
 """
 page = page.replace("PIN_PATTERN", e("\\s*" + alt_pattern(PASSWORT) + "\\s*"))
+page = page.replace("LEHRER_PATTERN", e("\\s*" + alt_pattern(LEHRER) + "\\s*"))
 OUT.write_text(page, encoding="utf-8")
 (HERE / "index.html").write_text(page, encoding="utf-8")  # für GitHub Pages
 print(f"{OUT.name}: {total} prüfbare Aufgaben ({total_gaps} Lücken), {shorts} kurze Antworten, {WRITES_N} Texte, {len(page)//1024} KB")
