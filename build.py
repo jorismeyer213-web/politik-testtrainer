@@ -1,4 +1,4 @@
-# Baut index.html für den Politik-Trainer (nur HTML + CSS, kein JavaScript).
+# Baut index.html für den Politik-Trainer (HTML + CSS; nur ein kleines Skript verhindert das Einfügen).
 # Aufruf: python3 build.py
 import html, pathlib, re
 
@@ -967,9 +967,21 @@ page = f"""<!DOCTYPE html>
 </main>
 </form>
 <div class="pill" aria-hidden="true"><span class="p1"></span><span class="p2"></span></div>
+NOPASTE_SCRIPT
 </body>
 </html>
 """
+NOPASTE = r"""<script>
+// Einfügen verhindern: kein Einfügen aus der Zwischenablage und kein Hineinziehen von Text, in keinem Feld.
+(function(){
+ function stop(ev){ev.preventDefault();ev.stopPropagation();}
+ ["paste","drop","dragover"].forEach(function(t){document.addEventListener(t,stop,true);});
+ document.addEventListener("beforeinput",function(ev){
+  if(ev.inputType==="insertFromPaste"||ev.inputType==="insertFromPasteAsQuotation"||ev.inputType==="insertFromDrop"||ev.inputType==="insertFromYank"){stop(ev);}
+ },true);
+})();
+</script>"""
+page = page.replace("NOPASTE_SCRIPT", NOPASTE)
 page = page.replace("PIN_PATTERN", e("\\s*" + alt_pattern(PASSWORT) + "\\s*"))
 page = page.replace("LEHRER_PATTERN", e("\\s*" + alt_pattern(LEHRER) + "\\s*"))
 OUT.write_text(page, encoding="utf-8")

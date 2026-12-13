@@ -610,5 +610,15 @@ body:has(#pin:valid) .pill .p1{display:inline}
 </main>
 </form>
 <div class="pill" aria-hidden="true"><span class="p1"></span><span class="p2"></span></div>
+<script>
+// Einfügen verhindern: kein Einfügen aus der Zwischenablage und kein Hineinziehen von Text, in keinem Feld.
+(function(){
+ function stop(ev){ev.preventDefault();ev.stopPropagation();}
+ ["paste","drop","dragover"].forEach(function(t){document.addEventListener(t,stop,true);});
+ document.addEventListener("beforeinput",function(ev){
+  if(ev.inputType==="insertFromPaste"||ev.inputType==="insertFromPasteAsQuotation"||ev.inputType==="insertFromDrop"||ev.inputType==="insertFromYank"){stop(ev);}
+ },true);
+})();
+</script>
 </body>
 </html>
