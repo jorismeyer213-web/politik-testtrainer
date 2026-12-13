@@ -779,7 +779,7 @@ details.solution .in p{margin:0 0 10px}
 body:has(#pin:valid) .locked{display:none}
 details.solution{display:none}
 body:has(#pin:valid) details.solution{display:block}
-body:has(#pin:valid) .question input,body:has(#pin:valid) .question textarea,body:has(#pin:valid) .write textarea{pointer-events:none}
+body:has(#pin:valid) .question input,body:has(#pin:valid) .question textarea,body:has(#pin:valid) .write textarea,body:has(#pin:valid) .question .opts label{pointer-events:none;cursor:default}
 
 /* Ende */
 #ende{background:var(--navy);color:#dfe6ee;border-color:var(--navy)}
@@ -976,6 +976,12 @@ NOPASTE = r"""<script>
 (function(){
  function stop(ev){ev.preventDefault();ev.stopPropagation();}
  ["paste","drop","dragover"].forEach(function(t){document.addEventListener(t,stop,true);});
+ // Nach der Auswertung (oder in der Lösungsansicht) lassen sich die Antworten nicht mehr ändern.
+ function locked(){var a=document.getElementById("pin"),b=document.getElementById("lehrer");return (a&&a.value&&a.validity.valid)||(b&&b.value&&b.validity.valid);}
+ function inTask(t){return t&&t.closest&&t.closest(".question,.write");}
+ document.addEventListener("click",function(ev){if(locked()&&inTask(ev.target)&&ev.target.closest(".opts")){stop(ev);}},true);
+ document.addEventListener("keydown",function(ev){if(locked()&&inTask(ev.target)&&ev.target.type==="radio"){stop(ev);}},true);
+ document.addEventListener("beforeinput",function(ev){if(locked()&&inTask(ev.target)){stop(ev);}},true);
  document.addEventListener("beforeinput",function(ev){
   if(ev.inputType==="insertFromPaste"||ev.inputType==="insertFromPasteAsQuotation"||ev.inputType==="insertFromDrop"||ev.inputType==="insertFromYank"){stop(ev);}
  },true);
