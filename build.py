@@ -711,6 +711,8 @@ body:has(#pin:valid) .pinbox p{display:none}
 .needall b{color:#a8322a}
 .needall a{color:#7a2a22;font-weight:700;white-space:nowrap}
 #pin:disabled{opacity:.45;cursor:not-allowed}
+.secret{-webkit-text-security:disc;text-security:disc}
+.secret::placeholder{-webkit-text-security:none}
 .notyet{display:block}
 body:has(#pin:valid) .notyet{display:none}
 .notyet{background:var(--accent-bg);border:1px solid #f0dcb6;color:var(--ink2);border-radius:14px;padding:10px 14px;font-size:.9rem;margin:12px 0 0}
@@ -838,7 +840,7 @@ page = f"""<!DOCTYPE html>
  <div class="pinbox">
   <div class="needall" id="needall" hidden><b>🔒 Erst alles bearbeiten.</b> Das Passwort geht erst, wenn jede Aufgabe bearbeitet ist. Noch offen: <span id="openlist"></span></div>
   <label for="pin">Passwort eingeben</label>
-  <input id="pin" type="password" required pattern="PIN_PATTERN" placeholder="Passwort" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Passwort zum Auswerten"><span class="pinok">✓ Ausgewertet! Scroll nach oben und schau dir alles an.</span>
+  <input id="pin" type="text" class="secret" data-lpignore="true" data-1p-ignore required pattern="PIN_PATTERN" placeholder="Passwort" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Passwort zum Auswerten"><span class="pinok">✓ Ausgewertet! Scroll nach oben und schau dir alles an.</span>
   <p>Erst eingeben, wenn du mit allem fertig bist. Danach kannst du nichts mehr ändern, und alle Lösungen werden sichtbar.</p>
  </div>
  <div class="result"><span class="big"></span><span class="of">von {total} richtig</span></div>
@@ -855,7 +857,7 @@ page = f"""<!DOCTYPE html>
   <summary>👩‍🏫 Für Lehrkräfte: Lösungsansicht</summary>
   <div class="in">
    <label for="lehrer">Lehrer-Passwort</label>
-   <input id="lehrer" type="password" required pattern="LEHRER_PATTERN" placeholder="Passwort" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Lehrer-Passwort für die Lösungsansicht"><span class="lehrok">✓ Lösungsansicht an. Alle Aufgaben sind gelöst und ausgefüllt.</span>
+   <input id="lehrer" type="text" class="secret" data-lpignore="true" data-1p-ignore required pattern="LEHRER_PATTERN" placeholder="Passwort" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Lehrer-Passwort für die Lösungsansicht"><span class="lehrok">✓ Lösungsansicht an. Alle Aufgaben sind gelöst und ausgefüllt.</span>
    <p>Zeigt alle Aufgaben gelöst an, mit Musterantworten und Musterlösungen. Zum Ausschalten das Passwort wieder löschen.</p>
   </div>
  </details>
@@ -888,7 +890,7 @@ NOPASTE = r"""<script>
  function check(){
   var pin=document.getElementById("pin"),box=document.getElementById("needall"),list=document.getElementById("openlist");
   if(!pin||!box)return;
-  if(pin.value&&pin.validity.valid){box.hidden=true;return;}
+  if(pin.dataset.done==="1"&&pin.value&&pin.validity.valid){box.hidden=true;return;}
   var open=[];
   document.querySelectorAll("section.question,section.write").forEach(function(sec){
    var n=0,names={};
@@ -900,13 +902,17 @@ NOPASTE = r"""<script>
    if(n){var num=sec.querySelector(".secnum").textContent.replace(/[^0-9]/g,"");open.push('<a href="#'+sec.id+'">Aufgabe '+num+'</a>'+(shortText&&sec.classList.contains("write")?" (Text noch zu kurz)":""));}
   });
   var ready=open.length===0;
+  if(!ready&&pin.value){pin.value="";}
+  if(ready&&pin.value&&pin.validity.valid){pin.dataset.done="1";}
   pin.disabled=!ready;
   pin.placeholder=ready?"Passwort":"🔒 Gesperrt";
   box.hidden=ready;
   list.innerHTML=open.join(", ");
  }
  ["input","change"].forEach(function(t){document.addEventListener(t,check);});
- document.addEventListener("reset",function(){setTimeout(check,0);});
+ document.addEventListener("reset",function(){var pin=document.getElementById("pin");if(pin)pin.dataset.done="";setTimeout(check,0);});
+ window.addEventListener("pageshow",check);
+ setInterval(check,1000);
  if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",check);}else{check();}
  document.addEventListener("beforeinput",function(ev){
   if(ev.inputType==="insertFromPaste"||ev.inputType==="insertFromPasteAsQuotation"||ev.inputType==="insertFromDrop"||ev.inputType==="insertFromYank"){stop(ev);}
