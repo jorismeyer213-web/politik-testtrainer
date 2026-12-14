@@ -707,6 +707,10 @@ footer{text-align:center;color:var(--muted);font-size:.84rem;padding:10px 20px 9
 .pinok{display:none;color:#7fd3a6;font-weight:800;margin-left:10px}
 body:has(#pin:valid) .pinok{display:inline}
 body:has(#pin:valid) .pinbox p{display:none}
+.needall{background:#fdecea;border:1px solid #f3c4bf;color:#7a2a22;border-radius:12px;padding:10px 14px;font-size:.92rem;line-height:1.55;margin:0 0 12px}
+.needall b{color:#a8322a}
+.needall a{color:#7a2a22;font-weight:700;white-space:nowrap}
+#pin:disabled{opacity:.45;cursor:not-allowed}
 .notyet{display:block}
 body:has(#pin:valid) .notyet{display:none}
 .notyet{background:var(--accent-bg);border:1px solid #f0dcb6;color:var(--ink2);border-radius:14px;padding:10px 14px;font-size:.9rem;margin:12px 0 0}
@@ -832,6 +836,7 @@ page = f"""<!DOCTYPE html>
  <div class="kicker">Ganz am Ende · Dein Ergebnis</div>
  <h2>🔑 Auswerten</h2>
  <div class="pinbox">
+  <div class="needall" id="needall" hidden><b>🔒 Erst alles bearbeiten.</b> Das Passwort geht erst, wenn jede Aufgabe bearbeitet ist. Noch offen: <span id="openlist"></span></div>
   <label for="pin">Passwort eingeben</label>
   <input id="pin" type="password" required pattern="PIN_PATTERN" placeholder="Passwort" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Passwort zum Auswerten"><span class="pinok">✓ Ausgewertet! Scroll nach oben und schau dir alles an.</span>
   <p>Erst eingeben, wenn du mit allem fertig bist. Danach kannst du nichts mehr ändern, und alle Lösungen werden sichtbar.</p>
@@ -879,6 +884,30 @@ NOPASTE = r"""<script>
  document.addEventListener("click",function(ev){if(locked()&&inTask(ev.target)&&ev.target.closest(".opts")){stop(ev);}},true);
  document.addEventListener("keydown",function(ev){if(locked()&&inTask(ev.target)&&ev.target.type==="radio"){stop(ev);}},true);
  document.addEventListener("beforeinput",function(ev){if(locked()&&inTask(ev.target)){stop(ev);}},true);
+ // Auswerten erst, wenn jede Aufgabe bearbeitet ist (Lücken gefüllt, überall etwas angetippt, Texte lang genug).
+ function check(){
+  var pin=document.getElementById("pin"),box=document.getElementById("needall"),list=document.getElementById("openlist");
+  if(!pin||!box)return;
+  if(pin.value&&pin.validity.valid){box.hidden=true;return;}
+  var open=[];
+  document.querySelectorAll("section.question,section.write").forEach(function(sec){
+   var n=0,names={};
+   sec.querySelectorAll("input.gap").forEach(function(g){if(!g.value.trim())n++;});
+   sec.querySelectorAll("input[type=radio]").forEach(function(r){if(!(r.name in names))names[r.name]=false;if(r.checked)names[r.name]=true;});
+   for(var k in names){if(!names[k])n++;}
+   var shortText=false;
+   sec.querySelectorAll("textarea").forEach(function(t){var min=parseInt(t.getAttribute("minlength")||"1",10);var len=t.value.trim().length;if(len<min){n++;if(len>0)shortText=true;}});
+   if(n){var num=sec.querySelector(".secnum").textContent.replace(/[^0-9]/g,"");open.push('<a href="#'+sec.id+'">Aufgabe '+num+'</a>'+(shortText&&sec.classList.contains("write")?" (Text noch zu kurz)":""));}
+  });
+  var ready=open.length===0;
+  pin.disabled=!ready;
+  pin.placeholder=ready?"Passwort":"🔒 Gesperrt";
+  box.hidden=ready;
+  list.innerHTML=open.join(", ");
+ }
+ ["input","change"].forEach(function(t){document.addEventListener(t,check);});
+ document.addEventListener("reset",function(){setTimeout(check,0);});
+ if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",check);}else{check();}
  document.addEventListener("beforeinput",function(ev){
   if(ev.inputType==="insertFromPaste"||ev.inputType==="insertFromPasteAsQuotation"||ev.inputType==="insertFromDrop"||ev.inputType==="insertFromYank"){stop(ev);}
  },true);
