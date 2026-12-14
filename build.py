@@ -71,25 +71,6 @@ SECTIONS = [
      explain="Merke dir vor allem die Kette: Schadstoffe → Atmosphäre → Klimawandel.")),
   ]),
 
- dict(teil=TEIL1, seite="S. 238", min=3, title="Stimmt das?",
-  task="Entscheide. Am Ende siehst du, ob es stimmt und warum.",
-  blocks=[
-   ("rows", None, ["Richtig", "Falsch"], [
-    ("Klima ist das Wetter von heute und morgen.", 1,
-     "Klima ist der Durchschnitt des Wetters über einen langen Zeitraum, nicht das Wetter von einem Tag."),
-    ("Die Atmosphäre besteht vor allem aus Stickstoff und Sauerstoff.", 0,
-     "Genau. CO₂ ist nur ein ganz kleiner Teil (0,04 %), aber ein sehr wichtiger."),
-    ("Die Schadstoffe bleiben in den Städten, in denen sie entstehen.", 1,
-     "Sie sammeln sich in der Atmosphäre. Deshalb ist Luftverschmutzung ein weltweites Problem."),
-    ("Umweltschutz war von Anfang an die Forderung von sehr vielen Menschen.", 1,
-     "Am Anfang forderten das nur Wenige. Erst nach und nach wurde es ein wichtiges Thema in Politik und Gesellschaft."),
-    ("Während die Umweltprobleme größer wurden, wuchs die Wirtschaft weltweit weiter.", 0,
-     "Richtig. Genau das ist das Problem: mehr Wachstum heißt meistens mehr Verbrauch."),
-    ("Alle Klimaforscher sagen genau voraus, dass es bis 2100 sechs Grad wärmer wird.", 1,
-     "Manche rechnen mit über 6 Grad, andere mit etwa 3 Grad. Einig sind sie sich nur darin, dass die Erwärmung begrenzt werden muss."),
-   ]),
-  ]),
-
  dict(teil=TEIL1, seite="M1, S. 238", min=6, title="Eine Karikatur knacken",
   task="Karikaturen kommen oft in Arbeiten dran. Hier übst du die drei Schritte.",
   blocks=[
@@ -111,22 +92,6 @@ SECTIONS = [
    ("short", [("Die Karikatur ist von 1978. Ist sie heute noch aktuell? Schreib 1 bis 2 Sätze mit einem Beispiel.",
                "Ich finde, die Karikatur ist …, weil …",
                "Ja, die Karikatur ist immer noch aktuell. Wir verbrennen weiter Kohle, Öl und Gas, obwohl wir wissen, dass das den Klimawandel beschleunigt. Wir „sägen“ also immer noch an unserem eigenen Floß.")]),
-  ]),
-
- dict(teil=TEIL1, seite="T1 + T3, S. 238", min=4, title="Ursache und Folge: der Klimawandel",
-  task="Ergänze die Kette von oben nach unten. So siehst du, wie eins zum anderen führt.",
-  blocks=[
-   ("gap", dict(style="chain", lines=[
-     "Fabriken, {Autos|Verkehr|Kraftwerke} und Heizungen stoßen Abgase aus.",
-     "Gase wie CO₂ sammeln sich in der {Atmosphäre|Atmosphaere} und halten Wärme fest. Das ist der {Treibhauseffekt|Treibhaus-Effekt}.",
-     "Die Erde wird {wärmer|heißer|waermer}. Das nennt man Erderwärmung.",
-     "Folge 1: Der {Meeresspiegel} steigt. Küsten und Wohngebiete werden {überschwemmt|überflutet|ueberschwemmt}.",
-     "Folge 2: Auf der {Südhalbkugel|Suedhalbkugel} wird Wasser noch knapper.",
-   ], bank=True)),
-   ("gap", dict(text=
-     "Manche Forscher rechnen bis zum Jahr 2100 mit über {6|sechs} Grad mehr, andere mit etwa {3|drei} Grad. "
-     "Einig sind sich alle: Die Erderwärmung muss {begrenzt|gebremst|gestoppt} werden.", bank=False,
-     explain="Die Zahlen sind unterschiedlich, aber die Forderung ist bei allen gleich.")),
   ]),
 
  dict(teil=TEIL1, seite="T4 + M4, S. 238/239", min=5, title="Wie macht man Umweltpolitik?",
@@ -153,25 +118,6 @@ SECTIONS = [
      "Das ist eine freiwillige Selbstverpflichtung. Kein Gesetz zwingt die Firma."),
    ]),
   ]),
-
- dict(kind="write", teil=TEIL1, seite="M4, S. 239", min=8,
-  title="Verbieten oder fördern?", op="Beurteile",
-  task="welche Mittel der Umweltpolitik am besten helfen, den Klimawandel zu bremsen. Geh auf mindestens drei Mittel aus M4 ein.",
-  opinfo="<b>Beurteilen heißt:</b> Du sagst deine eigene Meinung und begründest sie mit Fakten. Nenne Gründe dafür und dagegen und schreib am Ende ein Fazit.",
-  minlength=200, placeholder="Ich finde, man sollte …",
-  tips=["Ich finde, man sollte …", "… finde ich gut, weil …", "… finde ich auch sinnvoll, weil …",
-        "… finde ich schwierig, weil …", "Nur … reicht meiner Meinung nach nicht, weil …", "Insgesamt …"],
-  solution=["Ich finde, man sollte mehrere Mittel zusammen nutzen.",
-            "Eine CO₂-Steuer finde ich gut, weil dann klimaschädliche Sachen teurer werden. Mit dem Geld kann der Staat Radwege bauen oder arme Menschen entlasten.",
-            "Förderungen für E-Autos finde ich auch sinnvoll, weil man so niemandem etwas verbietet und trotzdem mehr klimafreundliche Autos gekauft werden.",
-            "Gebühren für Autos in der Innenstadt finde ich schwierig, weil das vor allem Leute trifft, die auf ihr Auto angewiesen sind. Nur Infos für Verbraucher reichen meiner Meinung nach nicht, weil viele trotzdem nichts ändern.",
-            "Insgesamt hilft eine Mischung am meisten: Klimaschädliches wird teurer, Klimafreundliches wird gefördert."],
-  also="<b>Auch richtig:</b> Du kannst dich auch klar für eine Seite entscheiden. Wichtig ist, dass du Gründe dafür und dagegen nennst.",
-  checks=["Am Anfang steht deine Meinung.",
-          "Du gehst auf mindestens drei Mittel aus M4 ein (z. B. CO₂-Steuer, Förderung, Gebühr, Information, Vorgaben).",
-          "Bei jedem Mittel sagst du, warum du es gut oder schwierig findest.",
-          "Du nennst auch Nachteile.",
-          "Am Ende steht ein Fazit, das zu deiner Meinung vom Anfang passt."]),
 
  LEARN2,
 
@@ -203,39 +149,6 @@ SECTIONS = [
     "Die drei Bereiche sind gleichberechtigt. Nachhaltig ist nur, was alle drei berücksichtigt."),
   ]),
 
- dict(teil=TEIL2, seite="M1, S. 240", min=5, title="Fallbeispiel: Wiese oder Gewerbegebiet?",
-  task="Wende das Dreieck auf einen echten Fall an. Es gibt nicht nur eine richtige Antwort.",
-  blocks=[
-   ("note", "<b>Der Fall:</b> Deine Stadt will auf einer großen Wiese am Stadtrand ein Gewerbegebiet bauen. "
-            "Eine Fabrik und ein großes Lager sollen dort hin. Der Stadtrat muss entscheiden."),
-   ("short", [
-    ("🌳 Ökologie: Welche Frage muss der Stadtrat für die Umwelt stellen?",
-     "Was passiert mit …?",
-     "Was passiert mit den Tieren und Pflanzen auf der Wiese? Wie viel mehr Verkehr und Abgase gibt es durch die Lastwagen?"),
-    ("💶 Wirtschaft: Welche Frage muss er für die Wirtschaft stellen?",
-     "Wie viele …?",
-     "Wie viele Arbeitsplätze entstehen? Bekommt die Stadt mehr Steuern, und lohnt sich das auf Dauer?"),
-    ("👥 Soziales: Welche Frage muss er für die Menschen stellen?",
-     "Was bedeutet das für …?",
-     "Wie geht es den Anwohnern mit dem Lärm? Fehlt dann ein Ort zum Spazierengehen? Bekommen Leute aus der Stadt dort gute Jobs?"),
-    ("💡 Dein Vorschlag: Wie könnte das Gewerbegebiet nachhaltiger werden?",
-     "Man könnte …",
-     "Die Fabrik bekommt Solaranlagen auf dem Dach, ein Teil der Wiese bleibt als Schutzfläche, und eine Buslinie bringt die Mitarbeiter hin."),
-   ]),
-  ]),
-
- dict(teil=TEIL2, seite="S. 238–241", min=2, title="Was kam wann?",
-  task="Bring die Ereignisse in die richtige Reihenfolge. Trag 1 bis 5 ein (1 = am frühesten).",
-  blocks=[
-   ("gap", dict(style="list", bank=False, lines=[
-     "{4} Die Agenda 21 wird beschlossen.",
-     "{2} Der Club of Rome veröffentlicht „Die Grenzen des Wachstums“.",
-     "{5} Die UN beschließen die Agenda 2030 mit 17 Zielen.",
-     "{1} In der Forstwirtschaft gilt: Für jeden gefällten Baum wird ein neuer gepflanzt.",
-     "{3} Jupp Wolter zeichnet die Karikatur „So leben wir alle Tage …“.",
-   ], explain="Forstwirtschaft (18. Jahrhundert) → Club of Rome (1972) → Karikatur (1978) → Agenda 21 (1992) → Agenda 2030 (2015)")),
-  ]),
-
  dict(teil=TEIL2, seite="T3, T4 + M2, S. 240/241", min=5, title="Agenda 21, Agenda 2030 und die 17 Ziele",
   task="Ordne zuerst zu. Trag danach bei jeder Situation die Nummer des passenden Ziels ein.",
   blocks=[
@@ -258,22 +171,6 @@ SECTIONS = [
    ], explain="Die Ziele hängen zusammen: Strom aus Wind und Sonne ist saubere Energie (7) und gleichzeitig Klimaschutz (13).")),
   ]),
 
- dict(teil=TEIL2, seite="T3 + T4, S. 240", min=3, title="Global denken, lokal handeln",
-  task="Was kannst du selbst tun? Beantworte die Fragen kurz.",
-  blocks=[
-   ("short", [
-    ("Was bedeutet der Satz „Global denken, lokal handeln“? Erklär ihn in eigenen Worten.",
-     "Das bedeutet …",
-     "Die Probleme wie der Klimawandel betreffen die ganze Welt. Lösen kann man sie aber nur, wenn jeder vor Ort etwas tut, in der Stadt, in der Schule und zu Hause."),
-    ("Nenne zwei Dinge, die du oder deine Schule tun könnt. Schreib dazu, welches der 17 Ziele passt.",
-     "1. … → Ziel …",
-     "1. Mit dem Fahrrad zur Schule statt mit dem Elterntaxi, dann wird weniger CO₂ ausgestoßen → Ziel 13 Klimaschutz. 2. Sachen länger benutzen oder reparieren statt Neues kaufen → Ziel 12 nachhaltiger Konsum."),
-    ("Warum ist Bildung für die Agenda 2030 so wichtig?",
-     "Bildung ist wichtig, weil …",
-     "Nur wer die Zusammenhänge versteht, kann verantwortungsvoll entscheiden. Deshalb soll BNE das Denken und Handeln jedes Einzelnen verändern."),
-   ]),
-  ]),
-
  dict(kind="write", teil=TEIL2, seite="M1 + M2, S. 240/241", min=8,
   title="Alles hängt zusammen", op="Beurteile",
   task="die Aussage: „Das Wohl zukünftiger Generationen erfordert vernetztes Denken.“ Nutze das Dreieck der Nachhaltigkeit (M1) und die 17 Ziele (M2).",
@@ -286,7 +183,7 @@ SECTIONS = [
             "Auch die 17 Ziele (M2) hängen zusammen. Saubere Energie hilft zum Beispiel auch beim Klimaschutz und beim Leben an Land und im Wasser.",
             "Dagegen spricht, dass vernetztes Denken sehr kompliziert ist und Entscheidungen dadurch länger dauern.",
             "Trotzdem finde ich es wichtig, weil es den Menschen nach uns sonst schlechter geht."],
-  also="<b>Auch richtig:</b> andere Beispiele, etwa das Gewerbegebiet aus Aufgabe 09: Jobs (Wirtschaft) gegen Wiese (Umwelt) gegen Lärm für Anwohner (Soziales).",
+  also="<b>Auch richtig:</b> andere Beispiele, etwa ein Gewerbegebiet auf einer Wiese: Jobs (Wirtschaft) gegen Wiese (Umwelt) gegen Lärm für Anwohner (Soziales).",
   checks=["Am Anfang steht, ob du zustimmst oder nicht.",
           "Du erklärst das Dreieck: Umwelt, Wirtschaft und Soziales gehören zusammen.",
           "Du gibst ein Beispiel, bei dem eine Ecke auf Kosten einer anderen geht.",
@@ -945,7 +842,7 @@ page = f"""<!DOCTYPE html>
  <div class="onlyend"><b>Die Seite speichert nichts.</b> Mach die Screenshots, bevor du sie schließt.</div>
  <ol class="steps">
   <li><span class="sn">1</span><span>Mach einen <b>Screenshot</b> von diesem Ergebnis: obere Taste und Lauter-Taste gleichzeitig drücken. Bei iPads mit Home-Taste: obere Taste und Home-Taste.</span></li>
-  <li><span class="sn">2</span><span>Scrolle zu den <b>{WRITES_N} Schreibaufgaben</b> (✍︎ in der Leiste oben) und mach von jedem Text einen Screenshot. Achte darauf, dass er ganz zu sehen ist.</span></li>
+  <li><span class="sn">2</span><span>Scrolle zur <b>Schreibaufgabe</b> (✍︎ in der Leiste oben) und mach von deinem Text einen Screenshot. Achte darauf, dass er ganz zu sehen ist.</span></li>
   <li><span class="sn">3</span><span>Scroll durch die Aufgaben. Wo etwas <b>rot</b> ist, lies die Erklärung und die Lösung und schau nochmal in die 📖 Lernbox.</span></li>
   <li><span class="sn">4</span><span>Öffne die <b>Fotos-App</b> und prüfe, ob alles gut lesbar ist. Dann kannst du die Seite schließen.</span></li>
  </ol>
